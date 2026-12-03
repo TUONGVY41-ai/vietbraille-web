@@ -1,0 +1,20 @@
+VIET BRAILLE + VK.sign AI — WEBSITE TÍCH HỢP
+
+CẤU TRÚC:
+- index.html: website VIỆT BRAILLE gốc, đã bổ sung mục "Hướng phát triển".
+- VK_sign_AI/: ứng dụng VK.sign AI được nhúng nguyên bản.
+
+CÁCH CHẠY ĐỂ WEBCAM HOẠT ĐỘNG:
+1. Giải nén toàn bộ thư mục.
+2. Mở terminal/PowerShell tại thư mục vừa giải nén.
+3. Chạy: python -m http.server 8765
+4. Mở trình duyệt: http://localhost:8765
+5. Chọn mục "Hướng phát triển". VK.sign AI được nhúng trong trang; có thể nhấn "Mở toàn màn hình".
+6. Cho phép quyền camera khi trình duyệt hỏi.
+
+LƯU Ý:
+- Giữ nguyên các chức năng hiện có của website VIỆT BRAILLE.
+- VK.sign AI được giữ nguyên chức năng webcam, nhận diện, huấn luyện, tự tạo nhãn, lưu và xuất/nhập dữ liệu.
+- Camera thường không hoạt động nếu mở trang bằng file://; hãy chạy qua localhost như hướng dẫn.
+- Cần Internet để tải MediaPipe từ CDN.
+- Dữ liệu huấn luyện VK.sign lưu trong localStorage của trình duyệt; xuất JSON để sao lưu.

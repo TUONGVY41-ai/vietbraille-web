@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VK.sign AI — Nhận diện ngôn ngữ ký hiệu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">VK</span><span>VK<span class="brand-dot">.</span>sign <small>AI STUDIO</small></span></a>
+    <div class="top-status"><span class="live-dot"></span><span id="systemStatus">Hệ thống sẵn sàng</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><div class="eyebrow">SIGN LANGUAGE • COMPUTER VISION</div>
+      <h1>Giao tiếp bằng <span>đôi tay.</span></h1>
+      <p>Đưa bàn tay vào camera, thực hiện ký hiệu và để VK.sign phân tích thành chữ cái hoặc chữ số.</p></div>
+      <div class="hero-chip"><span>✦</span> AI HAND TRACKING</div>
+    </section>
+    <section class="workspace">
+      <div class="camera-panel panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Không gian nhận diện</h2></div><span class="camera-pill" id="cameraPill">● CAMERA OFF</span></div>
+        <div class="video-wrap">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="handCanvas"></canvas>
+          <div class="camera-placeholder" id="cameraPlaceholder"><div class="cam-icon">◎</div><strong>Camera đang tắt</strong><span>Bật camera để bắt đầu nhận diện ký hiệu</span></div>
+          <div class="video-hud"><span>VK.SIGN VISION</span><span id="handCount">0 HANDS</span></div>
+        </div>
+        <div class="camera-controls">
+          <button class="btn btn-primary" id="startCamera">▶ Bật camera</button>
+          <button class="btn btn-quiet" id="stopCamera" disabled>■ Tắt camera</button>
+        </div>
+        <div class="hint-line"><span class="hint-icon">ⓘ</span><span id="cameraStatus">Cho phép trình duyệt truy cập camera khi được hỏi.</span></div>
+      </div>
+      <div class="result-panel panel">
+        <div class="panel-heading"><div><span class="step">02</span><h2>Kết quả AI</h2></div><span class="ai-badge">● AI READY</span></div>
+        <div class="prediction-card">
+          <span class="prediction-label">KÝ HIỆU ĐANG NHẬN DIỆN</span>
+          <div class="prediction-letter" id="prediction">—</div>
+          <div class="prediction-name" id="predictionName">Đang chờ bàn tay</div>
+          <div class="confidence-row"><span>Độ tin cậy</span><strong id="confidence">—</strong></div>
+          <div class="confidence-track"><div id="confidenceBar"></div></div>
+        </div>
+        <div class="sentence-box"><div class="sentence-head"><span>CHUỖI KÝ TỰ</span><button id="clearSentence" class="text-btn">Xóa</button></div><div id="sentence" class="sentence">Kết quả của bạn sẽ xuất hiện ở đây</div></div>
+        <div class="result-actions"><button class="btn btn-primary" id="addLetter" disabled>＋ Thêm ký tự</button><button class="btn btn-quiet" id="speakButton">🔊 Đọc kết quả</button></div>
+      </div>
+    </section>
+    <section class="training-panel panel">
+      <div class="panel-heading"><div><span class="step">03</span><h2>Huấn luyện ký hiệu</h2></div><span class="train-count" id="sampleCount">0 mẫu đã lưu</span></div>
+      <p class="section-desc">Mỗi người có cách tạo ký hiệu và góc đặt tay hơi khác nhau. Hãy ghi mẫu từ chính webcam để AI học và nhận diện ổn định hơn.</p>
+      <div class="training-grid">
+        <div class="training-left">
+          <label for="labelSelect">Chọn ký hiệu cần ghi mẫu</label>
+          <select id="labelSelect"></select>
+          <div class="custom-label-row">
+            <input id="customLabelInput" type="text" maxlength="40" placeholder="Ví dụ: Xin chào, Cảm ơn, Tôi khỏe..." />
+            <button class="btn btn-outline" id="addCustomLabel">＋ Tạo nhãn</button>
+          </div>
+          <p class="custom-help">Tự đặt tên câu/ký hiệu. Với nhãn tự tạo, hệ thống sẽ ghi lại chuỗi chuyển động trong 3 giây.</p>
+          <div class="training-buttons"><button class="btn btn-primary" id="recordSamples" disabled>● Ghi chuyển động (3 giây)</button><button class="btn btn-quiet" id="deleteLabel">Xóa mẫu ký hiệu này</button></div>
+          <div class="record-progress"><div id="recordBar"></div></div>
+          <p id="recordStatus" class="small-status">Bật camera, chọn ký hiệu rồi ghi mẫu.</p>
+        </div>
+        <div class="training-right">
+          <div class="alphabet-title">BẢNG KÝ HIỆU</div>
+          <div class="alphabet-grid" id="alphabetGrid"></div>
+          <div class="legend"><span class="legend-dot trained"></span> Đã có mẫu <span class="legend-dot untrained"></span> Chưa có mẫu</div>
+        </div>
+      </div>
+      <div class="data-actions"><button class="btn btn-outline" id="exportData">⇩ Xuất dữ liệu huấn luyện</button><label class="btn btn-outline import-label">⇧ Nhập dữ liệu<input id="importData" type="file" accept=".json,application/json" hidden></label><button class="btn btn-danger" id="resetData">Đặt lại toàn bộ dữ liệu</button></div>
+    </section>
+    <section class="notice"><strong>Lưu ý về độ chính xác:</strong> VK.sign sử dụng dữ liệu mẫu do người dùng ghi để học. Cần ghi nhiều mẫu cho từng ký hiệu (nên 10–20 mẫu/ký hiệu, thay đổi nhẹ góc và khoảng cách). Bảng chữ cái có các ký hiệu chuyển động như J và Z; phiên bản hiện tại phân loại hình dạng bàn tay theo từng khung hình nên chưa nhận diện chính xác quỹ đạo chuyển động của các ký hiệu này.</section>
+    <footer>VK.sign AI Studio <span>•</span> Công cụ thử nghiệm nhận diện ký hiệu bằng thị giác máy tính</footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="script.js"></script>
+</body></html>
