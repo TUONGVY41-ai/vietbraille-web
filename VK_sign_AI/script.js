@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const video=$('camera'), canvas=$('handCanvas'), ctx=canvas.getContext('2d');
-const alphabet=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...'0123456789'...];
+const alphabet=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...'0123456789'];
 const STORE='vksign_training_v2';
 let storeData=loadStore(), samples=storeData.samples||{}, sequences=storeData.sequences||{}, customLabels=storeData.customLabels||[], handsAI=null, stream=null, running=false, processing=false, latestFeature=null, latestLabel=null, history=[], collecting=false, collectStart=0, collected=0, sentence='';
 function loadStore(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');return d.samples?d:{samples:d,sequences:{},customLabels:[]}}catch{return {samples:{},sequences:{},customLabels:[]}}}
